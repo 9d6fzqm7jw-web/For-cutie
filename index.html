@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Soniya 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  height:100vh;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  background:linear-gradient(to bottom, #ffcad4, #ff9aa2);
+}
+
+/* Stars */
+.stars{position:absolute;width:100%;height:100%;z-index:-5;}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;opacity:0.8;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:0.2;}to{opacity:1;}}
+
+/* Clouds */
+.cloud{position:absolute;background:white;opacity:0.5;border-radius:50%;animation:float 80s linear infinite;}
+@keyframes float{from{transform:translateX(-200px);}to{transform:translateX(120vw);}}
+
+/* Countdown */
+#countdown{font-size:10rem;font-family:'Pacifico', cursive;color:#ff1e56;text-shadow:0 0 20px #ff1e56,0 0 40px #ff6b81,0 0 60px #ffc0cb;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;}
+
+/* Sections */
+.section{display:none;height:100vh;width:100%;padding:25px;text-align:center;color:#7a1c3d;flex-direction:column;justify-content:center;align-items:center;}
+.section.active{display:flex;}
+h1{font-family:'Pacifico', cursive;font-size:2.6rem;margin-bottom:20px;}
+p{max-width:800px;line-height:1.8;margin-bottom:25px;}
+button{background:#ff4d6d;color:white;border:none;padding:12px 30px;margin:10px;border-radius:30px;font-size:1rem;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.05);}
+
+/* Big Envelope */
+.big-envelope{width:260px;height:180px;background:#c1121f;border-radius:20px;position:relative;cursor:pointer;animation:bounce 2s infinite;box-shadow:0 15px 30px rgba(0,0,0,0.25);}
+.big-envelope::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:#a30d16;clip-path:polygon(0 0,50% 55%,100% 0);border-radius:20px;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* Floating envelopes */
+.floating-envelope{position:absolute;width:60px;height:40px;background:#ff6b81;border-radius:6px;opacity:0.6;animation:floatUp 15s linear infinite;}
+.floating-envelope::before{content:"";position:absolute;width:100%;height:100%;background:#ff4757;clip-path:polygon(0 0,50% 50%,100% 0);border-radius:6px;}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(0deg);}to{transform:translateY(-10vh) rotate(360deg);}}
+
+/* Letter */
+.letter{display:none;background:white;color:#333;padding:30px;border-radius:20px;max-width:850px;box-shadow:0 20px 40px rgba(0,0,0,0.25);animation:pop 0.5s ease;}
+@keyframes pop{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* Hearts */
+.hearts span{position:absolute;font-size:22px;animation:heartUp 6s linear infinite;}
+@keyframes heartUp{from{transform:translateY(100vh);opacity:1;}to{transform:translateY(-10vh);opacity:0;}}
+
+/* Bear */
+.bear{font-size:70px;animation:cuddle 2s infinite alternate;}
+@keyframes cuddle{from{transform:scale(1);}to{transform:scale(1.1);}}
+
+/* Tulips */
+.tulip{position:absolute;bottom:0;width:60px;animation:sway 4s ease-in-out infinite;}
+@keyframes sway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Clouds -->
+<div class="cloud" style="width:150px;height:80px;top:50px;animation-duration:90s;"></div>
+<div class="cloud" style="width:120px;height:60px;top:120px;animation-duration:70s;"></div>
+
+<!-- Countdown -->
+<div id="countdown">3</div>
+
+<!-- Floating envelopes -->
+<script>
+// Floating small envelopes
+for(let i=0;i<15;i++){
+  let e=document.createElement("div");
+  e.className="floating-envelope";
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(Math.random()*10+10)+"s";
+  e.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(e);
+}
+
+// Stars
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.width=Math.random()*2+1+"px";
+  s.style.height=Math.random()*2+1+"px";
+  s.style.animationDuration=(Math.random()*2+1)+"s";
+  document.getElementById('stars').appendChild(s);
+}
+
+// Tulips
+const tulipUrls=[
+  "https://i.ibb.co/4VHgXyR/tulip.png", // transparent tulip
+  "https://i.ibb.co/4VHgXyR/tulip.png",
+  "https://i.ibb.co/4VHgXyR/tulip.png"
+];
+for(let i=0;i<tulipUrls.length;i++){
+  let t=document.createElement("img");
+  t.src=tulipUrls[i];
+  t.className="tulip";
+  t.style.left= i*15+"%";
+  t.style.width=50 + Math.random()*20 + "px";
+  document.body.appendChild(t);
+}
+</script>
+
+<!-- Audio -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Sections -->
+<div class="section" id="s1">
+<h1>Hi Soniya 🌷</h1>
+<p>I just wanted to say something to you.<br>I hope it makes sense.</p>
+<button onclick="yes()">Yes</button>
+<button onclick="no()">No</button>
+</div>
+
+<div class="section" id="s2">
+<h1>Please 🥺</h1>
+<p>Can you try saying yes?</p>
+<button onclick="yes()">Yes</button>
+<button onclick="no()">No</button>
+</div>
+
+<div class="section" id="s3">
+<h1>For You 💌</h1>
+<div class="big-envelope" onclick="openLetter()"></div>
+</div>
+
+<div class="section" id="letterSection">
+<div class="letter" id="letter">
+<p>
+Hi Soniya,<br>
+I know it might be cringe or weird, but I just wanted to confess my feelings.<br>
+Silence has always been my favourite thing, but now I want to be alone with you.<br>
+I want to look at you in silence, hold you, feel your heartbeat, your hair between my fingers, your head on my chest while we talk about your favourite movies.<br>
+You are my favourite person. Pretty. Beautiful. Smart.<br>
+It makes sense with you — silence pani.<br>
+I want you to be the happiest person because you deserve the best.
+</p>
+<button onclick="showPoem()">Next</button>
+</div>
+</div>
+
+<div class="section" id="poem">
+<p>
+I like you in a quiet way,<br>
+the way morning light touches a room without asking permission.<br><br>
+I like how talking to you feels easy.<br><br>
+Maybe this isn’t loud or dramatic, just two people choosing each other, one moment at a time.
+</p>
+<button onclick="final()">Next</button>
+</div>
+
+<div class="section" id="final">
+<h1>Will you be my girlfriend? 💖</h1>
+<div class="bear">🐻💞🐻</div>
+<button onclick="celebrate()">Yes</button>
+<button onclick="celebrate()">Yes</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+let countdownNum=3;
+const countdownElem=document.getElementById('countdown');
+
+let countdownInterval=setInterval(()=>{
+  countdownNum--;
+  if(countdownNum>0){
+    countdownElem.innerText=countdownNum;
+  }else{
+    clearInterval(countdownInterval);
+    countdownElem.style.display='none';
+    document.getElementById('s1').classList.add('active');
+  }
+},1000);
+
+function yes(){document.querySelector('.active').classList.remove('active');document.getElementById('s3').classList.add('active');}
+function no(){document.querySelector('.active').classList.remove('active');document.getElementById('s2').classList.add('active');}
+function openLetter(){document.getElementById('s3').classList.remove('active');document.getElementById('letterSection').classList.add('active');document.getElementById('letter').style.display='block';}
+function showPoem(){document.getElementById('letterSection').classList.remove('active');document.getElementById('poem').classList.add('active');}
+function final(){document.getElementById('poem').classList.remove('active');document.getElementById('final').classList.add('active');}
+function celebrate(){for(let i=0;i<60;i++){let h=document.createElement("span");h.innerHTML="❤️";h.style.left=Math.random()*100+"vw";h.style.animationDuration=(Math.random()*3+3)+"s";document.getElementById("hearts").appendChild(h);setTimeout(()=>h.remove(),6000);}}
+</script>
+
+</body>
+</html>
